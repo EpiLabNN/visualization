@@ -11,6 +11,15 @@ All teammates should help check the interpretation.
   history, output_dir)` writes three PNGs and returns their paths.
 - `__init__.py`: exposes the plotting function to the experiment runner.
 - `README.md`: your task and handoff guide.
+- [make_final_figures.py](make_final_figures.py): draws the report figures from the
+  final run into `docs/figures/`. Run from the workspace root:
+  `python -m visualization.make_final_figures`. It writes one folder per seed
+  (`seed_4346/`, `seed_4347/`, `seed_4348/`, each with `standard/` and
+  `reduced_reporting/`), an `average/` folder that combines all three seeds
+  (`save_average_figures` in `plots.py`), the simulator example figure, and
+  `figure_sources.csv` with the number of outbreaks and MAE behind every figure.
+  Each seed has 750 test outbreaks, so the combined MAE equals the average of the
+  three seeds' MAEs. The report `docs/FINAL_REPORT.tex` reads these folders.
 
 Matplotlib uses the headless `Agg` backend, so generating figures does not require
 a display window. The function closes figures after saving them.
